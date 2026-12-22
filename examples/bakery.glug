@@ -1,0 +1,10 @@
+title: Bakery
+tick: minute
+ticks: 60
+
+(Mill) --6 every 5--> [Flour: 12/40]
+(Hens) --1-2--> [Eggs: 4/24]
+[Flour] --3--> {Oven: 2 at once, 6 minutes}
+[Eggs] --2--> {Oven}
+{Oven} --12--> [Shelf: 0/48]
+[Shelf] --0-3--> (Eaten)

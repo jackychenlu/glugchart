@@ -1,0 +1,24 @@
+{
+  "name": "glugchart",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Flowcharts that run. Write a few lines, watch things queue up, and put the moving picture in a README.",
+  "license": "MIT",
+  "exports": "./src/index.js",
+  "bin": {
+    "glugchart": "bin/glugchart.js"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0"
+  }
+}

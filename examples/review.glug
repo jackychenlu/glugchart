@@ -1,0 +1,7 @@
+title: Code review
+tick: hour
+seed: 6
+
+(New work) --25%--> [Open] --> {Review: 1 at once, 2-6 hours}
+{Review} --> (Merged)
+{Review} --35%--> [Fixing] --15% each--> [Open]
