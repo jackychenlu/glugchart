@@ -1,5 +1,6 @@
 import { install } from '../src/element.js'
 import { fromHash, toHash } from '../src/link.js'
+import { sample } from '../src/many.js'
 import { report } from '../src/run.js'
 import { toSvg } from '../src/svg.js'
 import { EXAMPLES } from './examples.js'
@@ -37,7 +38,7 @@ function speak() {
   $('examples').replaceChildren(...EXAMPLES.map((e) => {
     const b = Object.assign(document.createElement('button'), { type: 'button', textContent: e[lang][0] })
     b.dataset.id = e.id
-    b.onclick = () => use(e[lang][1])
+    b.onclick = () => { forget(); use(e[lang][1]) }
     return b
   }))
   mark()
@@ -105,6 +106,68 @@ chart.addEventListener('glug-tick', ({ detail: run }) => {
   if (!due) due = requestAnimationFrame(() => { due = 0; results(chart.run) })
 })
 
+// Many runs. The last result stays as "before", so a change to the text can be compared with what it was.
+const RUNS = 200
+const PATIENCE = 4000 // a very large chart gets fewer runs instead of a page that hangs
+let usual = null
+let before = null
+let batch = 0
+
+function forget() { usual = before = null; batch++; showUsual() }
+
+async function runMany() {
+  now()
+  if (chart.error) return
+  const mine = ++batch
+  const text = area.value
+  const { tick } = chart.chart
+  const from = performance.now()
+  let paused = from
+  let last
+  $('progress').hidden = false
+  for (last of sample(chart.chart, { runs: RUNS })) {
+    const time = performance.now()
+    if (time - from > PATIENCE) break
+    if (time - paused < 30) continue
+    $('progress').value = last.done
+    await new Promise((go) => setTimeout(go))
+    paused = performance.now()
+    if (mine !== batch) return
+  }
+  $('progress').hidden = true
+  if (usual && usual.text !== text) before = usual
+  usual = { text, tick, result: last.summary() }
+  showUsual()
+}
+
+const SHOWN = { box: ['peak', 'average'], step: ['busyPercent', 'finished', 'blockedPercent'], exit: ['arrived'], source: ['turnedAway'] }
+const LUCKY = new Set(['blockedPercent', 'turnedAway']) // only worth a line when it happens at all
+
+function showUsual() {
+  const t = T[lang]
+  $('usual-note').textContent = usual ? t.usualNote(usual.result, usual.tick) : t.manyHint
+  if (!usual) { $('progress').hidden = true; return $('usual').replaceChildren() }
+  const label = { peak: t.peak, average: t.average, busyPercent: t.busy, finished: t.done, blockedPercent: t.stuck, arrived: t.arrived, turnedAway: t.away }
+  const range = (key, { low, middle, high }) => {
+    const [a, m, b] = [low, middle, high].map((n) => (key === 'average' ? n.toFixed(1) : Math.round(n)) + (key.endsWith('Percent') ? '%' : ''))
+    return a === b ? a : `${a} – ${b} (${t.middle} ${m})`
+  }
+  const rows = usual.result.nodes.map((node) => {
+    const old = before?.result.nodes.find((n) => n.name === node.name && n.kind === node.kind)
+    const lines = SHOWN[node.kind].filter((key) => !LUCKY.has(key) || node[key].high > 0 || old?.[key].high > 0).map((key) => {
+      const line = document.createElement('span')
+      line.textContent = `${label[key]} ${range(key, node[key])}`
+      if (old) line.append(Object.assign(document.createElement('i'), { textContent: ` · ${t.before} ${range(key, old[key])}` }))
+      return line
+    })
+    const li = document.createElement('li')
+    li.append(Object.assign(document.createElement('b'), { textContent: node.name }), ...lines)
+    return lines.length ? li : null
+  })
+  $('usual').replaceChildren(...rows.filter(Boolean))
+}
+$('many').onclick = runMany
+
 let typing
 area.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => use(area.value), 350) })
 $('speed').onchange = () => chart.setAttribute('speed', $('speed').value)
@@ -118,7 +181,8 @@ $('lang').onclick = () => {
   lang = lang === 'zh' ? 'en' : 'zh'
   saved.set('lang', lang)
   speak()
-  if (known) use(known[lang][1])
+  showUsual()
+  if (known) { forget(); use(known[lang][1]) }
   else chart.restart(chart.run?.seed)
 }
 
@@ -137,4 +201,5 @@ $('embed').onclick = () => { now(); if (!chart.error) copy(`<script src="glugcha
 window.addEventListener('hashchange', () => { const text = fromHash(location.hash); if (text !== null && text !== area.value) use(text) })
 
 speak()
+showUsual()
 use(fromHash(location.hash) ?? saved.get('text') ?? EXAMPLES[0][lang][1])

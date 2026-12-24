@@ -65,6 +65,30 @@ Only what was there when the tick began can leave. So nothing passes through two
 
 Every arrow and step has its own dice. Adding a line somewhere else doesn't change the luck of the rest.
 
+## Does it usually go like that?
+
+One run can be lucky. Run the same chart 500 times, each with other luck, and see where the numbers usually end up:
+
+```sh
+node bin/glugchart.js run examples/coffee.glug --runs 500
+```
+
+Or change something and compare. Here `more-staff.glug` is the coffee shop with `3 at once`:
+
+```sh
+node bin/glugchart.js compare examples/coffee.glug more-staff.glug
+```
+
+```
+Coffee in hand
+  arrived   A 24 to 29, middle 27       B 26 to 38, middle 33
+
+Gave up
+  arrived   A 1 to 7, middle 4           B 0 to 2, middle 0
+```
+
+9 runs out of 10 are between the two numbers. The rest were luckier or unluckier. In the playground, press **Run it 200 times**, change the text and press it again. It says how many people your chart loses, not how many a real shop would.
+
 ## Put it somewhere
 
 **In a GitHub README.** GitHub doesn't run code in a README, so make a picture. The SVG moves by itself and holds no script.
@@ -101,7 +125,7 @@ simulate('(A) --50%--> [B] --> (C)', { ticks: 100, seed: 7 }).nodes
 - [Loopy](https://github.com/ncase/loopy) shows how causes feed back into each other, and you draw it with the mouse.
 - [Mermaid](https://github.com/mermaid-js/mermaid) draws many more kinds of diagrams, which stand still or have moving lines, but nothing is counted.
 
-glugchart is for single things that wait, take time and depend on luck, in a picture that lives inside a document. It has no formulas, and it shows one run at a time, so one lucky run is not a forecast.
+glugchart is for single things that wait, take time and depend on luck, in a picture that lives inside a document. It has no formulas. The moving picture shows one run, and one lucky run is not a forecast: ask for [many runs](#does-it-usually-go-like-that) before you believe it.
 
 ## What has been checked
 

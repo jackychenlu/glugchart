@@ -117,6 +117,24 @@ describe('the playground', () => {
     assert.match(p.$('seed').textContent, new RegExp(`${p.chart.run.seed}$`))
   })
 
+  test('runs many times, and keeps the last result to compare with', async () => {
+    const p = await open(page, { hash: '#' + toHash('tick: day\n(A) --50%--> [B: 0/9] --1--> (C)') })
+    const again = async () => { p.$('many').click(); while (!p.$('progress').hidden) await wait(10) }
+    assert.match(p.$('usual-note').textContent, /can be lucky/)
+    await again()
+    assert.match(p.$('usual-note').textContent, /^200 runs of 60 × day/)
+    assert.match(p.$('usual').textContent, /Carrived 2\d – 3\d \(middle (29|30)\)$/)
+    await again()
+    assert.doesNotMatch(p.$('usual').textContent, /before/)
+    p.$('text').value = 'tick: day\n(A) --10%--> [B: 0/9] --1--> (C)'
+    await again()
+    assert.match(p.$('usual').textContent, /Carrived \d – \d+ \(middle [56]\) · before 2\d – 3\d/)
+    p.$('lang').click()
+    assert.match(p.$('usual').textContent, /到達 .*之前/)
+    p.$('examples').children[1].click()
+    assert.equal(p.$('usual').children.length, 0)
+  })
+
   test('copies a moving picture and a piece for web pages that both work', async () => {
     const p = await open(page)
     p.$('svg').click()

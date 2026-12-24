@@ -30,6 +30,8 @@ label{font-weight:600}
 #results b{overflow-wrap:anywhere}#results span{color:var(--soft);font-variant-numeric:tabular-nums;grid-column:1}
 #results svg{grid-column:2;grid-row:1/3;width:120px;height:36px;overflow:visible}
 #results path{fill:none;stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+#usual-note{margin:0 0 8px;color:var(--soft)}
+#usual{list-style:none;margin:0;padding:0}#usual li{padding:8px 0;border-top:1px solid var(--rule)}#usual b{display:block;overflow-wrap:anywhere}#usual span{display:block;font-variant-numeric:tabular-nums}#usual i{color:var(--soft);font-style:normal}
 #how{background:light-dark(#fff0ea,#33211d);padding-block:8px 36px}
 #how>div{padding-inline:max(16px,calc((100vw - 1240px)/2 + 16px));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
 dl{margin:0}dl div{border-top:1px solid var(--rule);padding:9px 0}
@@ -52,6 +54,10 @@ dt{font:600 15px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywher
     <div class="row"><label for="speed" data-t="speed"></label><select id="speed"><option value="0.8">½×</option><option value="1.6" selected>1×</option><option value="5">3×</option><option value="16">10×</option><option value="80">50×</option></select><button id="luck" type="button" data-t="luck"></button><span id="seed"></span></div>
     <h2 data-t="results"></h2>
     <ul id="results"></ul>
+    <h2 data-t="usual"></h2>
+    <div class="row"><button id="many" type="button" data-t="many"></button><progress id="progress" max="200" value="0" hidden></progress></div>
+    <p id="usual-note" role="status"></p>
+    <ul id="usual"></ul>
   </section>
 </main>
 <section id="how"><div><div><h2 data-t="how"></h2><dl id="kinds"></dl></div><div><h2 data-t="arrows"></h2><dl id="words"></dl></div></div></section>
