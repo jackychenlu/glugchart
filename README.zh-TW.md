@@ -65,6 +65,22 @@ npm install && npm run dev                                    # 試玩頁，在 
 
 每條箭頭和每個工作都有自己的骰子，在別處多加一行不會改變其他地方的運氣。
 
+## 通常會這樣嗎？
+
+只跑一遍可能剛好走運。同一張圖用不同的運氣跑 500 遍，看數字通常落在哪裡：
+
+```sh
+node bin/glugchart.js run examples/coffee-zh.glug --runs 500
+```
+
+也可以改一個地方再比較。這裡的 `more-staff.glug` 是把咖啡店改成 `3 at once`：
+
+```sh
+node bin/glugchart.js compare examples/coffee-zh.glug more-staff.glug
+```
+
+10 遍裡有 9 遍落在印出來的兩個數字之間，其他的是特別走運或特別倒楣。在試玩頁按**一次跑 200 遍**，改幾個字再按一次，就會和之前的結果並排。它說的是你這張圖會流失多少人，不是真的店會流失多少人。
+
 ## 放到別的地方
 
 **GitHub README。** GitHub 不會執行 README 裡的程式，所以要先做成圖。這個 SVG 會自己動，裡面沒有程式。
