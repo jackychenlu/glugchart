@@ -73,10 +73,10 @@ npm install && npm run dev                                    # 試玩頁，在 
 node bin/glugchart.js run examples/coffee-zh.glug --runs 500
 ```
 
-也可以改一個地方再比較。這裡的 `more-staff.glug` 是把咖啡店改成 `3 at once`：
+也可以改一個地方再比較。[`more-staff-zh.glug`](examples/more-staff-zh.glug) 是同一家咖啡店，改成 `3 at once`：
 
 ```sh
-node bin/glugchart.js compare examples/coffee-zh.glug more-staff.glug
+node bin/glugchart.js compare examples/coffee-zh.glug examples/more-staff-zh.glug
 ```
 
 10 遍裡有 9 遍落在印出來的兩個數字之間，其他的是特別走運或特別倒楣。在試玩頁按**一次跑 200 遍**，改幾個字再按一次，就會和之前的結果並排。它說的是你這張圖會流失多少人，不是真的店會流失多少人。

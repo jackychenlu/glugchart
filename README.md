@@ -73,10 +73,10 @@ One run can be lucky. Run the same chart 500 times, each with other luck, and se
 node bin/glugchart.js run examples/coffee.glug --runs 500
 ```
 
-Or change something and compare. Here `more-staff.glug` is the coffee shop with `3 at once`:
+Or change something and compare. [`more-staff.glug`](examples/more-staff.glug) is the same coffee shop with `3 at once`:
 
 ```sh
-node bin/glugchart.js compare examples/coffee.glug more-staff.glug
+node bin/glugchart.js compare examples/coffee.glug examples/more-staff.glug
 ```
 
 ```

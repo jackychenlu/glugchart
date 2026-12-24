@@ -1,0 +1,6 @@
+title: Coffee shop with one more barista
+tick: minute
+ticks: 60
+
+(Street) --60%--> [Queue: 0/8] --> {Barista: 3 at once, 3-5 minutes} --> (Coffee in hand)
+[Queue] --3% each--> (Gave up)
