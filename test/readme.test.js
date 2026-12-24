@@ -15,6 +15,7 @@ for (const [file, example, picture, language] of [['README.md', 'coffee', 'coffe
     const arrows = [...text.matchAll(/^\| `--(?:(.+)--)?>` \|/gm)].map((m) => m[1] ?? '')
     assert.equal(arrows.length, 7)
     for (const a of arrows) assert.ok(readLabel(a), a)
+    for (const [, path] of text.matchAll(/ (examples\/\S+\.glug)/g)) simulate(read(path))
     parse(/<glug-chart[^>]*>\n([^]*?)<\/glug-chart>/.exec(text)[1])
     for (const [, path] of text.matchAll(/\]\((?!http|#)([^)]+)\)/g)) read(path)
   })
